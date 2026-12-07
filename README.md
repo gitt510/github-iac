@@ -7,7 +7,8 @@ Declares every public repository of the `gitt510` account in Terraform and appli
 - after `just apply`, the public repositories of `gitt510` are exactly the ones listed in `locals.tf`
 - a repository removed from the list is archived on GitHub, not deleted
 - a merged pull request's branch is deleted automatically
-- settings edited in the GitHub UI other than name, visibility, archived state and branch deletion on merge survive `just apply`
+- secret scanning and push protection are on in every repository
+- settings edited in the GitHub UI other than name, visibility, archived state, branch deletion on merge, secret scanning and push protection survive `just apply`
 
 ## Stack
 

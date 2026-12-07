@@ -7,12 +7,23 @@ resource "github_repository" "this" {
 
   delete_branch_on_merge = true
 
+  # Free on public repositories. advanced_security is left out: GitHub always
+  # turns it on for public repositories and rejects setting it.
+  security_and_analysis {
+    secret_scanning {
+      status = "enabled"
+    }
+    secret_scanning_push_protection {
+      status = "enabled"
+    }
+  }
+
   # Deleting from locals archives the repo instead of destroying it.
   archive_on_destroy = true
 
   lifecycle {
-    # Only name / visibility / archived / delete_branch_on_merge are managed
-    # here. Everything else stays owned by the GitHub UI until it graduates
+    # Only name / visibility / archived / delete_branch_on_merge /
+    # security_and_analysis are managed here. Everything else stays owned by the GitHub UI until it graduates
     # into locals.
     ignore_changes = [
       description,
@@ -34,7 +45,6 @@ resource "github_repository" "this" {
       squash_merge_commit_message,
       vulnerability_alerts,
       web_commit_signoff_required,
-      security_and_analysis,
       pages,
     ]
   }
