@@ -12,14 +12,15 @@ locals {
   }
 
   repo_overrides = {
-    ".github"      = {}
-    "agent-skills" = {}
-    "github-iac"   = { protect_main = true }
-    "gitt510"      = {}
-    "kura"         = { protect_main = true, required_checks = ["test"] }
-    "nabu"         = { protect_main = true }
-    "nuska"        = { protect_main = true }
-    "yagura"       = {}
+    ".github"           = {}
+    "agent-skills"      = {}
+    "colorful-messages" = {}
+    "github-iac"        = { protect_main = true }
+    "gitt510"           = {}
+    "kura"              = { protect_main = true, required_checks = ["test"] }
+    "nabu"              = { protect_main = true }
+    "nuska"             = { protect_main = true }
+    "yagura"            = {}
   }
 
   repos = {
